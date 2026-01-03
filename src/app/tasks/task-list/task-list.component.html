@@ -1,0 +1,46 @@
+<div class="slds-card slds-m-around_medium">
+  <header class="slds-card__header slds-grid slds-wrap">
+    <h2 class="slds-text-heading_medium slds-col slds-size_1-of-1 slds-medium-size_2-of-3">
+      Tasks
+    </h2>
+
+    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-text-align_right">
+      <button class="slds-button slds-button_brand" (click)="addNew()">New Task</button>
+    </div>
+  </header>
+
+  <!-- Responsive wrapper -->
+  <div class="table-wrapper">
+    <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-table_fixed-layout">
+      <thead>
+        <tr>
+          <th>Assigned To</th>
+          <th>Status</th>
+          <th>Due Date</th>
+          <th>Priority</th>
+          <th>Comments</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let task of tasks">
+          <td>{{ task.assignedTo }}</td>
+          <td>{{ task.status }}</td>
+          <td>{{ task.dueDate }}</td>
+          <td>{{ task.priority }}</td>
+          <td class="truncate">{{ task.description }}</td>
+          <td class="action-col">
+            <button class="slds-button slds-button_neutral" (click)="editTask(task)">Edit</button>
+            <button class="slds-button slds-button_destructive" (click)="deleteTask(task.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<app-task-form
+  *ngIf="showForm"
+  [task]="selectedTask"
+  (close)="onFormClose()">
+</app-task-form>

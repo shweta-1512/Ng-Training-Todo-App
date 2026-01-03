@@ -1,0 +1,43 @@
+
+.slds-modal__container {
+  max-width: 520px;
+  width: 90%;
+}
+
+.slds-form-element {
+  margin-bottom: 12px;
+}
+
+.slds-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 480px) {
+  .slds-modal__container {
+    width: 95%;
+    max-height: 90vh;
+  }
+
+  .slds-modal__content {
+    max-height: 65vh;
+    overflow-y: auto;
+  }
+
+  .slds-modal__footer {
+    justify-content: center;
+  }
+
+  .slds-modal__footer button {
+    width: 100%;
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .slds-modal__container {
+    width: 90%;
+  }
+}

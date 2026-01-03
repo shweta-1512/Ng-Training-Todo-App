@@ -1,0 +1,66 @@
+
+.slds-card {
+  margin: 20px;
+}
+
+.slds-card__header {
+  padding: 16px;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+
+table {
+  margin-top: 15px;
+  min-width: 800px; 
+}
+
+.action-col {
+  white-space: nowrap;
+}
+
+.truncate {
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+button {
+  margin-right: 5px;
+}
+
+@media (max-width: 768px) {
+
+  .slds-card__header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .slds-text-align_right {
+    text-align: left;
+  }
+
+  button {
+    width: 100%;
+    margin-bottom: 5px;
+  }
+
+  .action-col button {
+    width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+
+  table {
+    min-width: 700px;
+  }
+
+  .truncate {
+    max-width: 120px;
+  }
+}
